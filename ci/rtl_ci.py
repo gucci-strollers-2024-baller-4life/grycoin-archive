@@ -86,7 +86,15 @@ def flips(p):
         return p
     c = list(p)
     c[a[0]] = c[a[0]].lower()
-    c[a[-1]] = c[a[-1]].upper()
+    if _RAW == "S1":
+        import re as _re
+        _m = _re.search(r"[.!?](?=\s|$)", p)
+        _seg = p[:_m.end()] if _m else p
+        _t = [i for i, ch in enumerate(_seg) if ch.isalpha()]
+        _j = _t[-1] if _t else a[-1]
+    else:
+        _j = a[-1]
+    c[_j] = c[_j].upper()
     return "".join(c)
 
 
