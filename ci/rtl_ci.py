@@ -169,6 +169,10 @@ def build_class_axes(P):
 def main():
     start = int(sys.argv[1]); end = int(sys.argv[2])
     join = sys.argv[3]; idxs = [int(x) for x in sys.argv[4].split(",")]
+    if _RAW == "K3":
+        import k3
+        k3.run(start, end, join, idxs)
+        return
     if _RAW.startswith("DEMOB4"):
         # Demo oracle at four case flips over ALL 548 word-boundary positions (not just the 296
         # case-appropriate ones), C(548,4) = 3,716,599,705.
